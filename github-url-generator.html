@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GitHub URL Generator</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+    />
+  </head>
+  <body>
+    <header class="container">
+      <nav>
+        <ul>
+          <li><a href="index.html">SamartMarketer Tools</a></li>
+        </ul>
+        <ul>
+          <li><a href="wami-link.html">WAMI Link</a></li>
+          <li><a href="twitter-share.html">Tweet Link Generator</a></li>
+          <li><a href="github-url-generator.html">GitHub Link Generator</a></li>
+        </ul>
+      </nav>
+      <hgroup>
+        <h1>GitHub URL Generator</h1>
+        <p>Get your GitHub link URL from just your username</p>
+      </hgroup>
+    </header>
+    <main class="container">
+      <section>
+        <fieldset>
+          <input
+            type="text"
+            placeholder="Enter GitHub username"
+            id="username"
+            autofocus
+          />
+          <button id="btn" type="submit">Generate URL</button>
+        </fieldset>
+      </section>
+      <section>
+        <p id="result"></p>
+      </section>
+    </main>
+    <script>
+      const btn = document.getElementById("btn");
+      const result = document.getElementById("result");
+
+      function handleButtonClick() {
+        const username = document.getElementById("username").value;
+        result.innerText = "https://github.com/" + username;
+      }
+      btn.addEventListener("click", handleButtonClick);
+    </script>
+  </body>
+</html>

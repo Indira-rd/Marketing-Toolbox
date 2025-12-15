@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WAMI Link Generator</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+    />
+  </head>
+  <body>
+    <header class="container">
+      <nav>
+        <ul>
+          <li><a href="index.html">SmartMarketer Tools</a></li>
+        </ul>
+        <ul>
+          <li><a href="wami-link.html">WAMI Link</a></li>
+          <li><a href="twitter-share.html">Tweet Link Generator</a></li>
+          <li><a href="github-url-generator.html">GitHub Link Generator</a></li>
+        </ul>
+      </nav>
+      <hgroup>
+        <h1>WAMI Link Generator</h1>
+        <p>
+          Create a custom WhatsApp message and send it your target audience.
+        </p>
+      </hgroup>
+    </header>
+    <main class="container">
+      <section>
+        <form action="" id="form">
+          <fieldset>
+            <input
+              type="number"
+              placeholder="Enter your whatsapp number without a country code"
+              id="ph-no"
+              autofocus
+            />
+            <div id="message-box"></div>
+            <button id="btn" type="submit">Generate WAMI Link</button>
+          </fieldset>
+        </form>
+      </section>
+      <section>
+        <p id="result"></p>
+      </section>
+    </main>
+  </body>
+  <script>
+    const form = document.getElementById("form");
+    const btnElement = document.getElementById("btn");
+    const resultElement = document.getElementById("result");
+    const phoneNumberElement = document.getElementById("ph-no");
+
+    function getNumberValidationAndCal() {
+      const phoneNumber = phoneNumberElement.value;
+      const messageBoxElement = document.getElementById("message-box");
+      if (
+        phoneNumber.length === 10 &&
+        (phoneNumber.charAt(0) === "6" ||
+          phoneNumber.charAt(0) === "7" ||
+          phoneNumber.charAt(0) === "8" ||
+          phoneNumber.charAt(0) === "9")
+      ) {
+        messageBoxElement.innerHTML = `<select name="" id="message">
+              <option value="" selected disabled>-- Choose a message --</option>
+              <option>Hi! I’m interested in your product.</option>
+              <option>Hello, can we connect regarding a service?</option>
+              <option>Please share more details.</option>
+            </select>`;
+        resultElement.innerText = "";
+      }
+      const messageElement = document.getElementById("message");
+      if (!messageElement || phoneNumber.length != 10) {
+        resultElement.innerText = "Please enter the correct whatsapp number.";
+      } else {
+        btnElement.addEventListener("click", handleButtonClick);
+      }
+    }
+    function handleButtonClick(event) {
+      event.preventDefault();
+      const message = document.getElementById("message").value;
+      const phoneNumber = phoneNumberElement.value;
+
+      if (
+        phoneNumber.length != 10 &&
+        (phoneNumber.charAt(0) === "6" ||
+          phoneNumber.charAt(0) === "7" ||
+          phoneNumber.charAt(0) === "8" ||
+          phoneNumber.charAt(0) === "9")
+      ) {
+        resultElement.innerText = "Please enter the correct whatsapp number.";
+      } else {
+        resultElement.innerText =
+          "https://wa.me/+91" +
+          phoneNumber +
+          "?text=" +
+          encodeURIComponent(message);
+        form.reset();
+      }
+    }
+    function handleLoadOfThePage() {
+      phoneNumberElement.addEventListener("input", getNumberValidationAndCal);
+    }
+    document.addEventListener("DOMContentLoaded", handleLoadOfThePage);
+  </script>
+</html>
